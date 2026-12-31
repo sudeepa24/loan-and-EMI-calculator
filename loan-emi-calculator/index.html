@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Interactive loan EMI, prepayment, eligibility and repayment planner.">
+  <meta name="theme-color" content="#101a35">
+  <title>Finora — Loan & EMI Planner</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2218%22%20fill%3D%22%233458e8%22/%3E%3Cpath%20d%3D%22M42%2017H29c-8%200-13%205-13%2013v4h-5v9h5v8h11v-8h12v-9H27v-4c0-2%201-3%204-3h11z%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css"></head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">F</span><span>finora<small>LOAN PLANNER</small></span></a>
+  <nav aria-label="Main navigation"><a href="#calculator">Calculator</a><a href="#prepayment">Prepayment</a><a href="#offers">Compare</a><a href="#schedule">Schedule</a><a href="#saved">Saved</a></nav>
+  <button id="themeToggle" class="icon-button" type="button" aria-label="Toggle colour theme">☼</button>
+</header>
+<main id="home">
+  <section class="hero">
+    <div><p class="eyebrow">SMARTER BORROWING STARTS HERE</p><h1>Know your loan.<br><span>Own your future.</span></h1>
+    <p class="hero-copy">Plan your monthly payments, explore prepayment savings and compare loan offers — all in one place.</p>
+    <a class="primary-link" href="#calculator">Calculate my EMI <span>↗</span></a></div>
+    <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-card"><span>MONTHLY EMI</span><strong>₹20,758</strong><small>Plan with confidence</small><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="float-chip">↘ Lower interest</div></div>
+  </section>
+  <section id="calculator" class="panel">
+    <div class="section-heading"><div><p class="eyebrow">01 / YOUR LOAN</p><h2>EMI calculator</h2><p>Adjust the details and see your repayment estimate instantly.</p></div><span class="live-pill"><i></i> LIVE CALCULATION</span></div>
+    <div class="calculator-grid">
+      <div class="input-column">
+        <div class="field-block"><div class="field-head"><label for="principal">Loan amount</label><output id="principalOutput">₹10,00,000</output></div><input id="principal" type="range" min="10000" max="20000000" step="10000" value="1000000"><input id="principalNumber" class="number-input" type="number" min="1" max="20000000" value="1000000" aria-label="Loan amount in rupees"></div>
+        <div class="field-grid"><div class="field-block"><label for="annualRate">Interest rate (% p.a.)</label><div class="suffix-input"><input id="annualRate" type="number" min="0" max="36" step="0.05" value="9"><span>%</span></div></div><div class="field-block"><label for="tenureMonths">Tenure (months)</label><input id="tenureMonths" type="number" min="1" max="480" step="1" value="60"></div></div>
+        <div class="field-block"><div class="field-head"><label for="years">Tenure in years</label><span class="muted">Linked to months</span></div><input id="years" type="number" min="0.0833" max="40" step="0.0833" value="5"></div>
+        <div class="field-grid"><div class="field-block"><label for="fee">Processing fee (₹)</label><input id="fee" type="number" min="0" value="0"></div><div class="field-block"><label for="insurance">Insurance (₹)</label><input id="insurance" type="number" min="0" value="0"></div></div>
+        <p id="error" class="error" role="alert"></p>
+      </div>
+      <div class="result-column"><div class="result-label">YOUR ESTIMATED MONTHLY EMI</div><div id="emiValue" class="emi-value">₹20,758</div><div class="result-divider"></div>
+        <div class="metric-grid"><div><span>Total interest</span><strong id="totalInterest">—</strong></div><div><span>Total repayment</span><strong id="totalPayment">—</strong></div><div><span>Interest / principal</span><strong id="interestRatio">—</strong></div><div><span>Cost incl. fees</span><strong id="effectiveTotal">—</strong></div></div>
+        <div class="chart-row"><div id="principalChart" class="donut" role="img" aria-label="Principal and interest share"><span></span></div><div class="legend"><p><i class="dot principal-dot"></i>Principal <b id="principalLegend">—</b></p><p><i class="dot interest-dot"></i>Interest <b id="interestLegend">—</b></p></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="prepayment" class="panel">
+    <div class="section-heading"><div><p class="eyebrow">02 / PAY SMARTER</p><h2>Prepayment simulator</h2><p>See how extra payments can reduce your interest and loan duration.</p></div></div>
+    <div class="field-grid prepay-fields"><div class="field-block"><label for="monthly">Extra amount every month (₹)</label><input id="monthly" type="number" min="0" value="0"></div><div class="field-block"><label for="lump">One-time lump sum (₹)</label><input id="lump" type="number" min="0" value="0"></div><div class="field-block"><label for="lumpMonth">Lump sum starts in month</label><input id="lumpMonth" type="number" min="1" value="12"></div></div>
+    <div class="saving-grid"><div class="saving-card"><span>INTEREST YOU SAVE</span><strong id="interestSaved">₹0</strong></div><div class="saving-card"><span>MONTHS YOU SAVE</span><strong id="monthsSaved">0 months</strong></div><div class="saving-card"><span>NEW LOAN DURATION</span><strong id="newTenure">60 months</strong></div></div>
+    <div class="chart-panel"><div class="chart-title"><div><h3>Interest paid over time</h3><p>Cumulative interest comparison</p></div><div class="chart-legend"><span><i class="line-dot base-line"></i>Original</span><span><i class="line-dot prepay-line"></i>With prepayment</span></div></div><div id="prepayChart" class="line-chart"></div></div>
+  </section>
+  <section id="eligibility" class="panel">
+    <div class="section-heading"><div><p class="eyebrow">03 / CAN YOU AFFORD IT?</p><h2>Loan eligibility</h2><p>Estimate an affordable EMI using your monthly income and existing commitments.</p></div></div>
+    <div class="field-grid eligibility-fields"><div class="field-block"><label for="income">Monthly take-home income (₹)</label><input id="income" type="number" min="0" value="75000"></div><div class="field-block"><label for="existingEmi">Existing monthly EMIs (₹)</label><input id="existingEmi" type="number" min="0" value="8000"></div><div class="field-block"><label for="foir">FOIR limit (%)</label><input id="foir" type="number" min="1" max="100" value="40"></div></div>
+    <div id="eligible" class="eligibility-result" aria-live="polite"></div>
+  </section>
+  <section id="offers" class="panel">
+    <div class="section-heading"><div><p class="eyebrow">04 / CHOOSE WISELY</p><h2>Compare loan offers</h2><p>Enter up to three lender offers. The lowest overall cost is highlighted.</p></div></div>
+    <div class="table-wrap"><table id="offersTable"><thead><tr><th>Lender</th><th>Amount (₹)</th><th>Rate %</th><th>Months</th><th>Fee (₹)</th></tr></thead><tbody></tbody></table></div>
+    <div id="compareResults" class="offer-results"></div>
+  </section>
+  <section id="schedule" class="panel">
+    <div class="section-heading"><div><p class="eyebrow">05 / EVERY RUPEE, ACCOUNTED FOR</p><h2>Repayment schedule</h2><p>Explore how each payment reduces your outstanding balance.</p></div><div class="schedule-actions"><label for="scheduleMode" class="sr-only">Schedule type</label><select id="scheduleMode"><option value="base">Original schedule</option><option value="early">With prepayment</option></select><button id="csv" class="secondary-button">↓ CSV</button><button id="print" class="secondary-button">Print / PDF</button></div></div>
+    <div id="yearSummary" class="year-summary"></div>
+    <div class="table-wrap schedule-wrap"><table id="scheduleTable"><thead><tr><th>Month</th><th>Opening balance</th><th>EMI</th><th>Extra paid</th><th>Interest</th><th>Principal</th><th>Closing balance</th></tr></thead><tbody></tbody></table></div>
+    <div class="pagination"><span id="pageInfo">Page 1</span><div><button id="prev" class="secondary-button">← Previous</button><button id="next" class="secondary-button">Next →</button></div></div>
+  </section>
+  <section id="saved" class="panel">
+    <div class="section-heading"><div><p class="eyebrow">06 / KEEP YOUR PLANS</p><h2>Saved scenarios</h2><p>Save a calculation and return to it whenever you need.</p></div></div>
+    <div class="save-row"><label class="sr-only" for="scenarioName">Scenario name</label><input id="scenarioName" type="text" placeholder="e.g. Home loan 20L @ 8.5%"><button id="save" class="primary-button">＋ Save this scenario</button></div><div id="savedList" class="saved-list"></div>
+  </section>
+  <p class="disclaimer">Finora provides estimates for learning and planning. Actual loan terms, fees and eligibility are decided by the lender.</p>
+</main>
+<footer><span>FINORA · LOAN PLANNER</span><span>Built with HTML · CSS · JavaScript</span></footer>
+<script src="./script.js"></script></body></html>
